@@ -1,6 +1,8 @@
 // 備品一覧（担当：新人A）。仕様は docs/SPEC.md の「1. 備品一覧」
 import { useState } from 'react'
-import { getCategories, getItems } from '../../data/store'
+import { getCategories, getItemStatus, getItems } from '../../data/store'
+import { go } from '../../router'
+import { StatusBadge } from '../../components/StatusBadge'
 import './ItemsPage.css'
 
 export function ItemsPage() {
@@ -60,8 +62,19 @@ export function ItemsPage() {
                 <td className="items-name">{item.name}</td>
                 <td>{item.category}</td>
                 <td>{item.location}</td>
-                <td></td>
-                <td></td>
+                <td>
+                  <StatusBadge status={getItemStatus(item.id)} />
+                </td>
+                <td>
+                  {/* 状態に関係なく押せる（重なりは予約画面で弾く） */}
+                  <button
+                    type="button"
+                    className="items-reserve"
+                    onClick={() => go(`#/reserve?item=${item.id}`)}
+                  >
+                    予約する
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
