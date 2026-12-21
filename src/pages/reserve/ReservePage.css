@@ -21,3 +21,8 @@
 }
 .reserve-submit:hover { background: #2c4f7c; }
 .reserve-message { margin: 0 0 12px; }
+.reserve-error {
+  margin: 0 0 12px;
+  color: #b91c1c;
+  font-weight: 600;
+}

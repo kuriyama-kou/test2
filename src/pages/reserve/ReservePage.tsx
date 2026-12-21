@@ -10,19 +10,33 @@ export function ReservePage() {
   const [userName, setUserName] = useState('')
   const [startDate, setStartDate] = useState(today())
   const [endDate, setEndDate] = useState(today())
+  const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+
+  // 入力を変えたら、前のエラー・メッセージは消す
+  function clearMessages() {
+    setError('')
+    setMessage('')
+  }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     const result = addReservation({ itemId, userName, startDate, endDate })
-    setMessage(result.ok ? '予約しました' : result.error)
+    if (result.ok) {
+      setError('')
+      setMessage('予約しました')
+    } else {
+      setMessage('')
+      setError(result.error) // 入力はそのまま残す
+    }
   }
 
   return (
     <section>
       <h1>予約</h1>
+      {error && <p className="reserve-error">{error}</p>}
       {message && <p className="reserve-message">{message}</p>}
-      <form className="reserve-form" onSubmit={handleSubmit}>
+      <form className="reserve-form" onSubmit={handleSubmit} onChange={clearMessages}>
         <label className="reserve-row">
           <span className="reserve-label">備品</span>
           <select value={itemId} onChange={(e) => setItemId(e.target.value)}>
