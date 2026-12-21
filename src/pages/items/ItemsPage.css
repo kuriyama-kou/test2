@@ -5,3 +5,15 @@
   overflow: hidden;
 }
 .items-name { font-weight: 600; }
+.items-filter { display: flex; gap: 24px; margin-bottom: 12px; }
+.items-filter-field { display: flex; align-items: center; gap: 8px; }
+.items-filter-label { font-weight: 600; font-size: 14px; }
+.items-count { margin: 0 0 8px; font-size: 14px; color: #4b5563; }
+.items-empty {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #6b7280;
+  text-align: center;
+}
