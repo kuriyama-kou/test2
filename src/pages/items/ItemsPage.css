@@ -1,0 +1,7 @@
+/* 備品一覧画面の見た目（担当：新人A） */
+.items-table {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.items-name { font-weight: 600; }
