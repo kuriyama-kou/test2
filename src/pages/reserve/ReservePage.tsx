@@ -1,12 +1,16 @@
 // 予約登録（担当：新人B）。仕様は docs/SPEC.md の「2. 予約登録」
 import { useState, type FormEvent } from 'react'
-import { addReservation, getItemStatus, getItems, today } from '../../data/store'
+import { addReservation, getItem, getItemStatus, getItems, today } from '../../data/store'
 import { StatusBadge } from '../../components/StatusBadge'
+import { go, useRoute } from '../../router'
 import './ReservePage.css'
 
 export function ReservePage() {
   const items = getItems()
-  const [itemId, setItemId] = useState('')
+  // URL に ?item= があれば、その備品を選んだ状態で開く
+  const { params } = useRoute()
+  const initialItemId = params.get('item') ?? ''
+  const [itemId, setItemId] = useState(getItem(initialItemId) ? initialItemId : '')
   const [userName, setUserName] = useState('')
   const [startDate, setStartDate] = useState(today())
   const [endDate, setEndDate] = useState(today())
@@ -23,8 +27,13 @@ export function ReservePage() {
     e.preventDefault()
     const result = addReservation({ itemId, userName, startDate, endDate })
     if (result.ok) {
+      const { reservation } = result
+      const itemName = getItem(reservation.itemId)?.name ?? ''
       setError('')
-      setMessage('予約しました')
+      setMessage(
+        `予約しました：${itemName}（${reservation.startDate}〜${reservation.endDate}） ${reservation.userName}さん`,
+      )
+      setUserName('') // 利用者名だけ空にする
     } else {
       setMessage('')
       setError(result.error) // 入力はそのまま残す
@@ -35,7 +44,14 @@ export function ReservePage() {
     <section>
       <h1>予約</h1>
       {error && <p className="reserve-error">{error}</p>}
-      {message && <p className="reserve-message">{message}</p>}
+      {message && (
+        <div className="reserve-success">
+          <p className="reserve-success-text">{message}</p>
+          <button type="button" className="reserve-back" onClick={() => go('#/items')}>
+            備品一覧へ戻る
+          </button>
+        </div>
+      )}
       <form className="reserve-form" onSubmit={handleSubmit} onChange={clearMessages}>
         <label className="reserve-row">
           <span className="reserve-label">備品</span>
