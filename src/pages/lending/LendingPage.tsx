@@ -1,5 +1,6 @@
 // 貸出・返却（担当：リーダー）。仕様は docs/SPEC.md の「3. 貸出・返却」
-import { getItem, getReservations } from '../../data/store'
+import { useState } from 'react'
+import { getItem, getReservations, setReservationStatus } from '../../data/store'
 import type { Reservation, ReservationStatus } from '../../data/types'
 import './LendingPage.css'
 
@@ -18,7 +19,13 @@ function sortForList(list: Reservation[]): Reservation[] {
 }
 
 export function LendingPage() {
-  const reservations = sortForList(getReservations())
+  const [reservations, setReservations] = useState(() => sortForList(getReservations()))
+
+  /** 状態を進めて、一覧を読み直す */
+  function changeStatus(id: string, status: ReservationStatus) {
+    setReservationStatus(id, status)
+    setReservations(sortForList(getReservations()))
+  }
 
   return (
     <section>
@@ -49,7 +56,18 @@ export function LendingPage() {
                     {STATUS_LABELS[r.status]}
                   </span>
                 </td>
-                <td></td>
+                <td>
+                  {r.status === 'reserved' && (
+                    <button className="lending-button" onClick={() => changeStatus(r.id, 'lent')}>
+                      貸出
+                    </button>
+                  )}
+                  {r.status === 'lent' && (
+                    <button className="lending-button" onClick={() => changeStatus(r.id, 'returned')}>
+                      返却
+                    </button>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

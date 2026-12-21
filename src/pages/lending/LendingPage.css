@@ -13,3 +13,13 @@
 .lending-status-returned { background: #f1f5f9; color: #64748b; }
 
 .lending-returned td { color: #9ca3af; }
+
+.lending-button {
+  background: #1e3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+.lending-button:hover { background: #2c5282; }
